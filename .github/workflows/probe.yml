@@ -10,5 +10,5 @@ jobs:
       - run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
           printf 'FROM busybox:1.36\nLABEL org.opencontainers.image.source=https://github.com/joamcriff/attune-expert\n' > Dockerfile
-          docker build -t ghcr.io/joamcriff/attune-probe2:1 .
-          docker push ghcr.io/joamcriff/attune-probe2:1
+          docker build -t ghcr.io/joamcriff/attune-bin-expert:init .
+          docker push ghcr.io/joamcriff/attune-bin-expert:init || true
